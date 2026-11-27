@@ -1,0 +1,31 @@
+# Raw Mihomo/Clash Meta snippet.
+# This is NOT a complete config. Merge these keys into your existing config.
+
+proxies:
+  - name: EASYCONNECT
+    type: socks5
+    server: 127.0.0.1
+    port: 1081
+    udp: true
+
+proxy-groups:
+  - name: "🎓 Campus"
+    type: select
+    proxies:
+      - EASYCONNECT
+      - DIRECT
+
+rules:
+  - DOMAIN-SUFFIX,vpn.hust.edu.cn,DIRECT
+  - IP-CIDR,202.114.0.250/32,DIRECT,no-resolve
+  - DST-PORT,22,DIRECT
+  - DST-PORT,110,DIRECT
+  - DST-PORT,143,DIRECT
+  - DST-PORT,465,DIRECT
+  - DST-PORT,587,DIRECT
+  - DST-PORT,3389,DIRECT
+  - IP-CIDR,202.114.0.0/16,🎓 Campus,no-resolve
+  - IP-CIDR,222.20.0.0/16,🎓 Campus,no-resolve
+  - DOMAIN-SUFFIX,hust.edu.cn,🎓 Campus
+  - DOMAIN-SUFFIX,cnki.net,🎓 Campus
+  - DOMAIN-SUFFIX,webofscience.com,🎓 Campus

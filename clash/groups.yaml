@@ -1,0 +1,11 @@
+# Clash Verge Rev profile enhancement: Proxy Groups
+prepend: []
+
+append:
+  - name: "🎓 Campus"
+    type: select
+    proxies:
+      - EASYCONNECT
+      - DIRECT
+
+delete: []

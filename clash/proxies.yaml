@@ -1,0 +1,15 @@
+# Clash Verge Rev profile enhancement: Proxies
+# The local port must match SOCKS_HOST_PORT in .env.
+prepend: []
+
+append:
+  - name: EASYCONNECT
+    type: socks5
+    server: 127.0.0.1
+    port: 1081
+    udp: true
+    # If Dante username/password auth is enabled:
+    # username: "your-user"
+    # password: "your-password"
+
+delete: []

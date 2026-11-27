@@ -1,0 +1,41 @@
+name: easyconnect-socks
+
+services:
+  easyconnect:
+    build:
+      context: .
+      args:
+        EASYCONNECT_IMAGE: ${EASYCONNECT_IMAGE:-hagb/docker-easyconnect:7.6.7}
+    image: easyconnect-socks:local
+    container_name: easyconnect-socks
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      - "127.0.0.1:${SOCKS_HOST_PORT:-1081}:1080"
+      - "127.0.0.1:${NOVNC_HOST_PORT:-8080}:8080"
+      - "127.0.0.1:${VNC_HOST_PORT:-5901}:5901"
+    environment:
+      VPN_HOST: ${VPN_HOST:-vpn.hust.edu.cn}
+      VPN_IP: ${VPN_IP:-202.114.0.250}
+      EXT_IF: ${EXT_IF:-}
+      ENABLE_NOVNC: ${ENABLE_NOVNC:-1}
+      ROUTE_REFRESH_SECONDS: ${ROUTE_REFRESH_SECONDS:-5}
+      EC_VER: ${EC_VER:-7.6.7}
+      URLWIN: "1"
+      PASSWORD: ${VNC_PASSWORD:-change-me}
+      PING_INTERVAL: ${PING_INTERVAL:-1800}
+      PING_ADDR: ${PING_ADDR:-}
+      PING_ADDR_URL: ${PING_ADDR_URL:-}
+    volumes:
+      - easyconnect-data:/root
+      - easyconnect-logs:/usr/share/sangfor/EasyConnect/resources/logs
+    shm_size: "1gb"
+
+volumes:
+  easyconnect-data:
+  easyconnect-logs:

@@ -1,0 +1,28 @@
+# Clash Verge Rev profile enhancement: Rules
+#
+# Order matters:
+#   1. VPN server itself must stay DIRECT, otherwise the tunnel loops.
+#   2. SSH and other direct-only ports must be DIRECT before campus CIDRs.
+#   3. Only authorized campus resources should go through EASYCONNECT.
+prepend:
+  - 'DOMAIN-SUFFIX,vpn.hust.edu.cn,DIRECT'
+  - 'IP-CIDR,202.114.0.250/32,DIRECT,no-resolve'
+
+  - 'DST-PORT,22,DIRECT'
+  - 'DST-PORT,110,DIRECT'
+  - 'DST-PORT,143,DIRECT'
+  - 'DST-PORT,465,DIRECT'
+  - 'DST-PORT,587,DIRECT'
+  - 'DST-PORT,3389,DIRECT'
+
+  - 'IP-CIDR,202.114.0.0/16,🎓 Campus,no-resolve'
+  - 'IP-CIDR,222.20.0.0/16,🎓 Campus,no-resolve'
+  - 'DOMAIN-SUFFIX,hust.edu.cn,🎓 Campus'
+  - 'DOMAIN-SUFFIX,cnki.net,🎓 Campus'
+  - 'DOMAIN-SUFFIX,webofscience.com,🎓 Campus'
+
+  # Add your own LAN subnets if necessary, for example:
+  # - 'IP-CIDR,10.1.16.0/24,DIRECT,no-resolve'
+
+append: []
+delete: []
