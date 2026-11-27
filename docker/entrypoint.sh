@@ -74,18 +74,24 @@ repin_danted() {
   local cfg=/run/danted.conf
   [ -f "$cfg" ] || return 0
 
-  if grep -qx "external: $VPN_TUN" "$cfg" 2>/dev/null \
-     && ! grep -qE '^external: (eth0|lo)$' "$cfg" 2>/dev/null \
+  if [ "$(grep -c '^external:' "$cfg" 2>/dev/null || true)" -eq 1 ] \
+     && grep -qx "external: $VPN_TUN" "$cfg" 2>/dev/null \
      && ! grep -qE '^external\.rotation:' "$cfg" 2>/dev/null; then
     return 0
   fi
 
   cp -f "$cfg" "$cfg.bak" 2>/dev/null || true
-  sed -i "s/^external: eth0$/external: ${VPN_TUN}/" "$cfg" 2>/dev/null || true
-  sed -i "s/^external: lo$/external: ${VPN_TUN}/" "$cfg" 2>/dev/null || true
   sed -i '/^external\.rotation:/d' "$cfg" 2>/dev/null || true
-  awk -v tun="$VPN_TUN" '!( $0 == "external: " tun && seen++)' "$cfg" > "$cfg.new" 2>/dev/null \
-    && mv "$cfg.new" "$cfg" 2>/dev/null || true
+  awk -v tun="$VPN_TUN" '
+    /^external:/ {
+      if ($0 == "external: " tun && !seen++) print
+      next
+    }
+    { print }
+    END {
+      if (!seen) print "external: " tun
+    }
+  ' "$cfg" > "$cfg.new" 2>/dev/null && mv "$cfg.new" "$cfg" 2>/dev/null || true
 
   log "restarting danted with external: $VPN_TUN"
   pkill -TERM -x danted 2>/dev/null || true

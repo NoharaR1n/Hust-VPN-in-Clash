@@ -46,3 +46,10 @@ update both `.env` and `rules.yaml`.
 
 `udp: true` is enabled in the example. If your Dante build does not support UDP
 associate, set it to `false`; TCP-based access will continue to work.
+
+## Existing HUST config compatibility
+
+The original working config used `HUST-VPN` and `🎓 校园网` as names. This repository
+uses the more generic `EASYCONNECT` and `🎓 Campus`. Either rename the labels in
+these snippets, or rename the existing group/rules to match the new names.
+Keep the rule order unchanged.
